@@ -55,9 +55,10 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
         button.action = #selector(statusItemClicked(_:))
         button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         button.imagePosition = .imageLeading
-        // 10.5 pt keeps "25:00" at 51 pt wide, narrow enough to stay beside the
-        // notch when the menu bar is crowded.
-        button.font = NSFont.monospacedDigitSystemFont(ofSize: 10.5, weight: .medium)
+        // Match the system menu bar clock's size and weight so the countdown
+        // reads like a native menu bar item.
+        let clockSize = NSFont.menuBarFont(ofSize: 0).pointSize
+        button.font = NSFont.monospacedDigitSystemFont(ofSize: clockSize, weight: .medium)
     }
 
     private func configurePopover() {
