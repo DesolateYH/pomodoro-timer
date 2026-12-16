@@ -61,6 +61,18 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
         button.font = NSFont.monospacedDigitSystemFont(ofSize: clockSize, weight: .medium)
     }
 
+    /// Attributed countdown text. A half-point downward baseline nudge optically
+    /// centers the digits: cap height has no descender, so a plain title sits a
+    /// little high inside the status item.
+    private lazy var countdownAttributes: [NSAttributedString.Key: Any] = {
+        let clockSize = NSFont.menuBarFont(ofSize: 0).pointSize
+        return [
+            .font: NSFont.monospacedDigitSystemFont(ofSize: clockSize, weight: .medium),
+            .foregroundColor: NSColor.labelColor,
+            .baselineOffset: -0.5,
+        ]
+    }()
+
     private func configurePopover() {
         popover.behavior = .transient
         popover.animates = true
@@ -98,7 +110,10 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
             button.title = ""
         } else {
             button.image = nil
-            button.title = time
+            button.attributedTitle = NSAttributedString(
+                string: time,
+                attributes: countdownAttributes
+            )
         }
 
         let stateText: String
